@@ -30,12 +30,8 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		-- map("<leader>nr", vim.lsp.buf.rename, "[R]ename Symbol")
 
 		-- execute code action
-		map("<leader>na", function()
-			require("fzf-lua").lsp_code_actions()
-		end, "List Code [A]ction", { "n", "x" })
-		map("<leader>n.", function()
-			require("fzf-lua").lsp_code_actions()
-		end, "List Code [A]ction", { "n", "x" })
+		map("<leader>na", vim.lsp.buf.code_action, "List Code [A]ction", { "n", "x" })
+		map("<leader>n.", vim.lsp.buf.code_action, "List Code [A]ction", { "n", "x" })
 
 		-- List references of current symbol
 		map("<leader>nR", function()

@@ -13,6 +13,10 @@ require("diffview").setup({
 		file_panel = dv_keymaps,
 		file_history_panel = dv_keymaps,
 	},
+	default_args = {
+		DiffviewOpen = { "--imply-local" },
+	},
+	enhanced_diff_hl = true,
 })
 
 local function git_root()
@@ -74,12 +78,12 @@ vim.keymap.set("n", "<leader>dB", function()
 		"refs/remotes",
 		"refs/tags",
 	})
+
 	if vim.v.shell_error ~= 0 then
 		vim.notify("Diffview: failed to list git refs", vim.log.levels.WARN)
 		return
 	end
 
-	local WT = "[Working Tree]"
 	local seen, choices = {}, {}
 
 	local function add(ref)
@@ -89,7 +93,6 @@ vim.keymap.set("n", "<leader>dB", function()
 		end
 	end
 
-	add(WT)
 	vim.fn.system({ "git", "rev-parse", "--verify", "--quiet", "HEAD" })
 	if vim.v.shell_error == 0 then
 		add("HEAD")
@@ -129,13 +132,7 @@ vim.keymap.set("n", "<leader>dB", function()
 								return
 							end
 
-							local args
-							if base == WT or compare == WT then
-								local ref = base == WT and compare or base
-								args = vim.fn.fnameescape(ref)
-							else
-								args = ("%s...%s"):format(vim.fn.fnameescape(base), vim.fn.fnameescape(compare))
-							end
+							local args = ("%s...%s"):format(vim.fn.fnameescape(base), vim.fn.fnameescape(compare))
 
 							save_last_args(args)
 							vim.cmd("DiffviewOpen " .. args)
