@@ -145,8 +145,6 @@ vim.keymap.set({ "n", "x", "t" }, "<C-l>", "<C-w><C-l>", { desc = "Move focus to
 vim.keymap.set({ "n", "x", "t" }, "<C-j>", "<C-w><C-j>", { desc = "Move focus to the lower window" })
 vim.keymap.set({ "n", "x", "t" }, "<C-k>", "<C-w><C-k>", { desc = "Move focus to the upper window" })
 
-vim.keymap.set({ "n", "x", "t" }, "<C-w>T", ":tab split<CR>", { desc = "Open current window in new tab" })
-
 vim.keymap.set({ "n", "x", "t" }, "<leader>tw", ":set wrap!<CR>", { desc = "[T]oggle Word [W]rap" })
 
 -- NOTE: Some terminals have colliding keymaps or are not able to send distinct keycodes
