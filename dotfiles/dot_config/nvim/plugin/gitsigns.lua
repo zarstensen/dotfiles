@@ -25,5 +25,6 @@ vim.keymap.set(
 vim.keymap.set({ "n", "v", "x" }, gitsigns_leader .. "hj", ":Gitsigns nav_hunk next<CR>", { desc = "Go To Next Hunk" })
 vim.keymap.set({ "n", "v", "x" }, gitsigns_leader .. "hk", ":Gitsigns nav_hunk prev<CR>", { desc = "Go To Prev Hunk" })
 vim.keymap.set({ "n", "v", "x" }, gitsigns_leader .. "hs", ":Gitsigns stage_hunk<CR>", { desc = "Stage Hunk" })
+vim.keymap.set({ "n", "v", "x" }, gitsigns_leader .. "hx", ":Gitsigns reset_hunk<CR>", { desc = "Discard Hunk Changes" })
 
 vim.keymap.set({ "n", "v", "x" }, gitsigns_leader .. "hu", ":Gitsigns undo_stage_hunk<CR>", { desc = "Unstage Hunk" })

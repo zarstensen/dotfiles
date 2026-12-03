@@ -18,14 +18,30 @@ vim.keymap.set("n", "<S-K>", "<C-U>", { desc = "Half page up" })
 -- vim.keymap.set("i", "<C-K>", "<C-O>k", { desc = "Move up" })
 -- vim.keymap.set("i", "<C-L>", "<C-O>l", { desc = "Move right" })
 
-vim.keymap.set("n", "gw", function()
-	vim.diagnostic.jump({ count = 1, float = true })
-end, { desc = "[G]oto Next Diagnostics" })
-vim.keymap.set("n", "gW", function()
-	vim.diagnostic.jump({ count = -1, float = true })
-end, { desc = "[G]oto Previous Diagnostics" })
+local diagnostics_priority = {
+	vim.diagnostic.severity.ERROR,
+	vim.diagnostic.severity.WARN,
+	vim.diagnostic.severity.HINT,
+	vim.diagnostic.severity.INFO,
+}
 
-vim.keymap.set("n", "<S-ø>", "AAA")
+vim.keymap.set("n", "gw", function()
+	for _, severity in ipairs(diagnostics_priority) do
+		if #vim.diagnostic.get(0, { severity = severity }) > 0 then
+			vim.diagnostic.jump({ count = 1, severity = severity })
+			break
+		end
+	end
+end, { desc = "[G]oto Next Diagnostics" })
+
+vim.keymap.set("n", "gW", function()
+	for _, severity in ipairs(diagnostics_priority) do
+		if #vim.diagnostic.get(0, { severity = severity }) > 0 then
+			vim.diagnostic.jump({ count = -1, severity = severity })
+			break
+		end
+	end
+end, { desc = "[G]oto Previous Diagnostics" })
 
 -- window resizing
 -- NOTE: superseeded by smart-splits
@@ -46,6 +62,19 @@ vim.keymap.set("n", "<S-ø>", "AAA")
 -- vim.keymap.set("n", "<A-S-k>", resize_helper("1h", "%dres +%d<CR>"))
 -- vim.keymap.set("n", "<A-S-l>", resize_helper("1k", "vert %dres +%d<CR>"))
 -- vim.keymap.set("n", "<A-S-r>", resize_helper("1k", "vert %dres -%d<CR>"))
+
+vim.keymap.set({ "n", "v", "x" }, "<C-W>t", ":tab split<CR>", { desc = "Move To New Tab" })
+vim.keymap.set({ "n", "v", "x" }, "<C-W>T", function()
+	-- Float windows (nvim-scrollbar, fidget, ...) can make Neovim abort
+	-- `:tabclose` with "E445: Other window contains changes" when a plugin
+	-- closes its float from a WinClosed autocmd. Close them first.
+	for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+		if vim.api.nvim_win_get_config(win).relative ~= "" then
+			pcall(vim.api.nvim_win_close, win, true)
+		end
+	end
+	vim.cmd("tabclose!")
+end, { desc = "Close Current Tab" })
 
 vim.api.nvim_create_user_command("Settab", function(opts)
 	local ts = tonumber(opts.args) or 4
@@ -113,4 +142,3 @@ end, { desc = "Yank diagnostic" })
 
 vim.keymap.set("n", "zt", "za", { desc = "Toggle fold under cursor" })
 vim.keymap.set("n", "zT", "zA", { desc = "Toggle all folds under cursor" })
-

@@ -9,5 +9,5 @@ vim.pack.add({
 	"https://github.com/dtrh95/csharp-explorer.nvim",
 })
 
-require("easy-dotnet").setup({ picker = "fzf" })
+require("easy-dotnet").setup({ picker = "fzf", test_runner = { neotest_integration = true } })
 require("csharp-explorer").setup({})

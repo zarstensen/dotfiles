@@ -8,6 +8,18 @@ local dap_py = require("dap-python")
 -- does not pop up on windows
 dap_py.setup("python", { console = "integratedTerminal" })
 
+-- resolve python exe from its name instead of fancy VENV stuff which fails
+-- when venv is activated it should resolve to correct binary anyways...
+dap_py.resolve_python = function()
+	for _, python_exec in ipairs({ "python3", "python" }) do
+		local python_path = vim.fn.exepath(python_exec)
+
+		if python_path ~= "" then
+			return python_path
+		end
+	end
+end
+
 local dap = require("dap")
 
 -- add configuration to launch file as a module, this assumes the module is relative to cwd

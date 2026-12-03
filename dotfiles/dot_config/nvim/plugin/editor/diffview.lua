@@ -2,9 +2,18 @@ vim.pack.add({
 	"https://github.com/sindrets/diffview.nvim.git",
 })
 
+local
+dv_actions = require("diffview.actions")
+
 local dv_keymaps = {
 	{ "n", "<leader>ds", ":DiffviewClose<CR>", { desc = "Close [D]iff View" } },
 	{ "n", "<leader>e", ":DiffviewToggleFiles<CR>", { desc = "Toggle Diff View File [E]xplorer" } },
+
+	{ "n", "gm", dv_actions.next_conflict, { desc = "Go To Next Merge Conflict" } },
+	{ "n", "gM", dv_actions.prev_conflict, { desc = "Go To Prev Merge Conflict" } },
+
+	["]x"] = false,
+	["[x"] = false,
 }
 
 require("diffview").setup({
@@ -15,6 +24,11 @@ require("diffview").setup({
 	},
 	default_args = {
 		DiffviewOpen = { "--imply-local" },
+	},
+	view = {
+		merge_tool = {
+			layout = "diff3_mixed"
+		}
 	},
 	enhanced_diff_hl = true,
 })

@@ -46,6 +46,8 @@ require("utils.lload")("LspAttach", function()
 			overseer = require("neotest.consumers.overseer"),
 		},
 		adapters = {
+			require("easy-dotnet.neotest"),
+			require("rustaceanvim.neotest"),
 			require("neotest-golang")({ runner = "gotestsum" }),
 			require("neotest-python")({
 				dap = { justMyCode = false, stopOnEntry = false }, -- TODO: should this be somewhere else?
@@ -59,7 +61,6 @@ require("utils.lload")("LspAttach", function()
 			}),
 			require("neotest-vitest")({}),
 			-- require("neotest-java"),
-			-- require("rustaceanvim.neotest"),
 		},
 	})
 
